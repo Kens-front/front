@@ -1,0 +1,23 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 10px;
+}
+
+.base {
+    height: 100%;
+}
+
+
+.vuecal--default-theme {
+    height: 900px;
+}
+
+.page {
+    display: grid;
+    row-gap: 2.4rem;
+}
