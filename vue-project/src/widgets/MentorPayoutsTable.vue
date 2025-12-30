@@ -13,7 +13,12 @@
             <el-table-column prop="status" label="Статус оплаты"/>
             <el-table-column prop="paidAt" label="Дата оплаты"/>
 
-            <el-table-column fixed="right" width="180" label="Действия">
+            <el-table-column
+                v-if="setVisibleElement([RoleList.ADMIN])" 
+                fixed="right" 
+                width="180" 
+                label="Действия"
+            >
                 <template #default="props">
                     <div class="actions">
                         <el-popconfirm
@@ -33,13 +38,15 @@
 </template>
 
 <script setup lang="ts">
+import { useSetVisibleElement } from '@/features/common/composables/set-visible-element';
 import { mentorPayoutApi } from '@/features/mentor-payouts/api';
 import { useMentorPayoutStore } from '@/features/mentor-payouts/store';
 import type { IMentorPayout } from '@/features/mentor-payouts/types';
+import { RoleList } from '@/features/users/types';
 import { notifySuccess } from '@/shared/config/notifications';
 import { onMounted, ref } from 'vue';
 
-
+const {setVisibleElement} = useSetVisibleElement()
 const mentorPayoutStore = useMentorPayoutStore()
  
 

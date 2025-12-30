@@ -17,7 +17,7 @@
                 <RouterLink active-class="active" :to="value.href">{{ value.label }}</RouterLink>
             </li>
             <li>
-                <RouterLink @click.prevent="onClick" active-class="active" to="">Выйти</RouterLink>
+                <RouterLink @click.prevent="onClick" to="">Выйти</RouterLink>
             </li>
         </ul>
     </aside>

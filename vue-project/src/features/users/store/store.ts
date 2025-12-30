@@ -11,6 +11,7 @@ export interface IMentorProfile {
 
 export interface IStudentProfile {
     learn_direction: []
+    user: TUserFull
 }
 
 export const useUserStore = defineStore('users', () => {

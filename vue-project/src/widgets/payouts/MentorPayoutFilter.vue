@@ -1,7 +1,10 @@
 <template>
     <section class="filter">
         <div class="wrap">
-            <el-select v-model="mentorPayoutFilter.mentorId">
+            <el-select 
+                v-if="setVisibleElement([RoleList.ADMIN])"
+                v-model="mentorPayoutFilter.mentorId"
+            >
                 <el-option 
                     v-for="mentor in mentors"
                     :key="mentor.id"
@@ -28,12 +31,13 @@
 </template>
 
 <script lang="ts" setup>
+import { useSetVisibleElement } from '@/features/common/composables/set-visible-element';
 import { useMentorPayoutStore } from '@/features/mentor-payouts/store';
 import { userApi } from '@/features/users/api';
 import { RoleList, type TUserFull } from '@/features/users/types';
 import { computed, onMounted, reactive, ref, watch } from 'vue';
 
-
+const {setVisibleElement} = useSetVisibleElement()
 const mentorPayoutStore = useMentorPayoutStore()
 const mentors = ref<TUserFull[]>([])
 const mentorPayoutFilter = reactive({

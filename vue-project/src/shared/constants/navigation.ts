@@ -9,5 +9,8 @@ export enum Navigation {
     LESSONS = '/lessons',
     CHATS = '/chats',
     MENTOR_PAYOUTS = '/mentor-payouts',
-    STUDENT_PAYOUTS = '/student-payouts'
+    STUDENT_PAYOUTS = '/student-payouts',
+    HOMEWORKS = '/homeworks',
+    CREATE_HOMEWORKS = '/homeworks/create',
+    PROFILE = '/profile'
 }

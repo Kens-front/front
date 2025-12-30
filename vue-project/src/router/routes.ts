@@ -94,6 +94,27 @@ const routes: RouteRecordRaw[] = [
     meta: { requiresAuth: true },
   },
 
+  {
+    path: Navigation.HOMEWORKS,
+    component: Home,
+    children: [
+      { path: '', component: () => import('@/pages/homeworks/HomeWorksPage.vue') },
+      { path: ':id', component: () => import('@/pages/homeworks/HomeWorkPage.vue') },
+      { path: 'create', component: () => import('@/pages/homeworks/CreateHomeWorkPage.vue') },
+ 
+    ],
+    meta: { requiresAuth: true },
+  },
+
+  {
+    path: Navigation.PROFILE,
+    component: Home,
+    children: [
+      { path: '', component: () => import('@/pages/persons/ProfilePage.vue') },
+    ],
+    meta: { requiresAuth: true },
+  },
+
  
 ];
 
