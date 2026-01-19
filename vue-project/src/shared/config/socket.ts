@@ -24,7 +24,7 @@ export const useSocketStore = defineStore('socket', {
       const messageStore = useMessageStore();
       const authStore = useAuthStore()
 
-      this.socket = io('http://localhost:3000', {
+      this.socket = io('http://localhost:5000', {
         transports: ['websocket'],
         auth: {
             id,

@@ -11,12 +11,14 @@
   
   <script setup lang="ts">
 import { useAuthStore } from '@/features/auth/store';
+import { useChatStore } from '@/features/chats/api/store';
 import { useSocketStore } from '@/shared/config/socket';
 import Aside from '@/widgets/Aside.vue';
 import { BaseContainer } from '@mobilon-dev/chotto';
 import { onMounted, watch } from 'vue';
 
 const auth = useAuthStore();
+const chatStore = useChatStore()
 const socket = useSocketStore();
 
 onMounted(() => {
@@ -24,6 +26,8 @@ onMounted(() => {
   if (id) {
     socket.connect(id);
   }
+
+  Promise.allSettled([ chatStore.getAll()])
 });
 
 watch(
@@ -48,6 +52,8 @@ watch(
   .main {
     padding: 2rem;
     height: inherit;
+    background: var(--surface);
+
   }
   </style>
   

@@ -12,26 +12,38 @@
             </div>
         </div>
 
-        <ul>
+        <el-scrollbar>
+          <ul>
             <li v-for="value of navigation">
-                <RouterLink active-class="active" :to="value.href">{{ value.label }}</RouterLink>
+                <RouterLink v-if="value.href !== Navigation.CHATS || !chatStore.unreadMessagesCount" active-class="active" :to="value.href">{{ value.label }}</RouterLink>
+
+                <RouterLink v-else active-class="active" :to="value.href">
+                  <el-badge :value="chatStore.unreadMessagesCount" class="item">
+                    <RouterLink active-class="active" class="badge" :to="value.href">{{ value.label }}</RouterLink>
+                  </el-badge>
+                </RouterLink>
             </li>
             <li>
                 <RouterLink @click.prevent="onClick" to="">Выйти</RouterLink>
             </li>
-        </ul>
+          </ul>
+        </el-scrollbar>
+ 
     </aside>
 </template>
 
 <script lang="ts" setup>
 import { useAuthStore } from '@/features/auth/store';
+import { useChatStore } from '@/features/chats/api/store';
 import { NAVIGATION_LINKS } from '@/features/navigation/constants';
+import { Navigation } from '@/shared/constants/navigation';
 import { UserFilled } from '@element-plus/icons-vue';
 import { computed, ref } from 'vue';
 import { useRouter } from 'vue-router';
 
 const router = useRouter();
 const authStore = useAuthStore()
+const chatStore = useChatStore()
 const navigation = computed(() => {
     return NAVIGATION_LINKS.filter(link => {
         const role = authStore.role;
@@ -57,11 +69,12 @@ async function onClick() {
 <style lang="scss" scoped>
 .aside {
   grid-area: aside;
-  background-color: $primary-background;
+  background: linear-gradient(180deg, var(--sidebar-bg), var(--sidebar-bg-muted));
   border-right: 1px solid rgba(255, 255, 255, 0.06);
 
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: max-content 1fr;
+  height: inherit;
   gap: 3.2rem;
 }
 
@@ -71,6 +84,9 @@ async function onClick() {
   letter-spacing: 0.3px;
 }
 
+.badge {
+  padding: 10px 14px 10px 0;
+}
 ul {
   display: flex;
   flex-direction: column;
@@ -109,6 +125,9 @@ a:hover {
   display: grid;
   row-gap: 3rem;
   padding: 2.4rem 2rem;
+  font-size: 15px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.6);
 }
 
 .info {
@@ -116,6 +135,8 @@ a:hover {
   grid-template-columns: repeat(auto-fit, minmax(1rem, max-content));
   align-items: center;
   column-gap: 1rem;
+  font-size: 15px;
+  font-weight: 500;
 }
 </style>
 

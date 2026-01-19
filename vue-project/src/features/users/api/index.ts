@@ -3,33 +3,35 @@ import type { IUpdateUserFull, IUser, IUserForm, IUserFull, TUserFull, USER_LEVE
 import { axiosInstance } from "@/shared/config/axios";
 
 
- 
+
 interface IMentor {
     mentorId: number
-    learn_directions: number []
+    learn_directions: number[]
     level: USER_LEVEL
 }
 
 interface IStudentProfile {
-    learn_direction: number 
+    learn_direction: number
 }
 
 export type TProfile = IMentor & IStudentProfile
 
 interface IUserApi {
-    create: (user: IUserForm & (IMentor | IStudentProfile)) => Promise<AxiosResponse<{user: IUser, profile: TProfile}>> 
+    create: (user: IUserForm & (IMentor | IStudentProfile)) => Promise<AxiosResponse<{ user: IUser, profile: TProfile }>>
     getAll: (query: any) => Promise<AxiosResponse<TUserFull[]>>
-    update: (id: number, payload: IUpdateUserFull) => Promise<AxiosResponse<{isOk: true}>>
+    update: (id: number, payload: IUpdateUserFull) => Promise<AxiosResponse<{ isOk: true }>>
     getOne: (id: number) => Promise<AxiosResponse<IUserFull>>
+    getProfile: () => Promise<AxiosResponse<IUserFull>>
+    updateProfileAvatar: (formData: FormData) => Promise<AxiosResponse<IUserFull>>
 }
 
 
 export const userApi: IUserApi = {
-    create(user)  {
+    create(user) {
         return axiosInstance.post('/auth/register', user)
     },
     getAll(query) {
-        return axiosInstance.get('/user', {params: query})
+        return axiosInstance.get('/user', { params: query })
     },
     update(id, payload) {
         return axiosInstance.patch(`/user/full/${id}`, payload)
@@ -37,4 +39,16 @@ export const userApi: IUserApi = {
     getOne(id) {
         return axiosInstance.get(`/user/full/${id}`)
     },
+
+    getProfile() {
+        return axiosInstance.get('/user/profile')
+    },
+
+    updateProfileAvatar(formData) {
+        return axiosInstance.patch('/user/profile/avatar', formData, {
+            headers: {
+                'Content-Type': 'multipart/form-data'
+            }
+        })
+    }
 }

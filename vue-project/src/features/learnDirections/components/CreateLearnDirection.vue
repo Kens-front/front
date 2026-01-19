@@ -38,7 +38,7 @@ const form = reactive<RuleForm>({
 const rules: FormRules = reactive({
     title: [
         {required: false, message: 'Обязательное поле', trigger: 'blur'},
-        {min: 4, message: 'Длина не менее 4 символов', trigger: 'blur'},
+        {min: 2, message: 'Длина не менее 2 символов', trigger: 'blur'},
     ]
 })
 async function create() {

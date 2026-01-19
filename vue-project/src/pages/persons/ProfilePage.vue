@@ -1,8 +1,10 @@
 <template>
     <div class="page">
-        <UpdateUserForm>
-            <UpdateUser :id="+id" :role="RoleList.MENTOR"/>
-        </UpdateUserForm>
+        <el-scrollbar>
+            <UpdateUserForm>
+                <UpdateProfile :role="role" :id="authStore.userData?.user?.id || 0"/>
+            </UpdateUserForm>
+        </el-scrollbar>
     </div>
 </template>
 
@@ -12,20 +14,22 @@ import   UpdateUser from '@/features/users/components/UpdateUser.vue';
 import { useUserStore } from '@/features/users/store/store';
 import UpdateUserForm  from '@/widgets/persons/UpdateUserForm.vue';
 import { useAuthStore } from '@/features/auth/store';
-import { onMounted } from 'vue';
+import { computed, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
 import { RoleList } from '@/features/users/types';
+import UpdateProfile from '@/features/users/components/UpdateProfile.vue';
 
 const route = useRoute()
-const id = typeof route.params?.id === 'string' ? route.params.id : '0';
-
+ 
 const authStore = useAuthStore()
 const userStore = useUserStore();
 const learnDirection = useLearnDirectionStore()
 
+const role = computed(() => authStore.userData.user?.role)
 onMounted(async () => {
     try {
-        Promise.allSettled([learnDirection.getAll(), userStore.getOne(+id)])
+ 
+        Promise.allSettled([userStore.getProfile()])
     } catch {
 
     }
@@ -33,6 +37,10 @@ onMounted(async () => {
 </script>
 
 <style lang="scss" scoped>
+.page {
+    grid-template-rows: 100%;
+    height: 100%;
+}
 .top {
     display: flex;
     align-items: center;

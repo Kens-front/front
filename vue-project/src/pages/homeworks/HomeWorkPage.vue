@@ -28,8 +28,8 @@
                                 {{ homeworkStore.homework.description}}
                             </el-form-item>
 
-                            <el-button v-if="setVisibleElement([RoleList.STUDENT])" @click="onClick">Отправить на проверку</el-button>
-                            <el-button v-else @click="checkHomeWork">Проверить</el-button>
+                            <el-button v-if="setVisibleElement([RoleList.STUDENT]) && homeworkStore.homework.status !== EHomeworkStatus.COMPLETED" @click="onClick">Отправить на проверку</el-button>
+                            <el-button v-if="setVisibleElement([RoleList.MENTOR])" @click="checkHomeWork">Проверить</el-button>
                         </el-form>
                     </div>
                 </el-splitter-panel>

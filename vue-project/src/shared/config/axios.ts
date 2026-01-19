@@ -4,7 +4,7 @@ import { useAuthStore } from '@/features/auth/store'
 import { notifyError } from './notifications'
 
 export const axiosInstance = axios.create({
-  baseURL: 'http://localhost:3000', // твой backend
+  baseURL: 'http://localhost:5000', // твой backend
   withCredentials: true,
 })
 

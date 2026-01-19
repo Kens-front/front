@@ -49,15 +49,19 @@ export interface IUser {
     fullname: string
 
 
-    deletedAt: Date; 
+    deletedAt: Date;
 
-    chats?: any []
+    chats?: any[]
 
     mentor_profile?: IMentorProfile
 
     student_profile?: IStudentProfile
 
     availableLessonCreditsCount?: number
+
+    about: string
+
+    avatar: string
 }
 
 
@@ -102,9 +106,10 @@ export interface IUserUpdateForm {
     phone: string,
     status: string,
     role: string
+    about: string
     level: USER_LEVEL
 
     learn_direction: number,
-    learn_directions: number [],
+    learn_directions: number[],
     mentorId: number,
 }

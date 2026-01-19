@@ -10,36 +10,36 @@ export function parseToDto(slot: ILessonSlotEvent) {
 }
 
 
-  function pad(n: number) {
-    return String(n).padStart(2, '0')
+function pad(n: number) {
+  return String(n).padStart(2, '0')
+}
+
+export function dateToHHmm(date: Date) {
+  return `${pad(date.getHours())}:${pad(date.getMinutes())}`
+}
+
+export function dateToISOS(date: Date) {
+  return `${date.toISOString().split('T')[0]}`
+}
+
+
+export function createMessageTime(aDate: Date) {
+  const localDate = new Date(aDate)
+  const date = localDate.toISOString().slice(0, 10)
+  const time = localDate.toTimeString().split(' ')[0]
+
+  return `${date} ${time}`
+}
+
+
+export function scrollToBottom(el: HTMLElement | null) {
+  if (!el) {
+    return;
   }
-  
-  export function dateToHHmm(date: Date) {
-    return `${pad(date.getHours())}:${pad(date.getMinutes())}`
-  }
 
-  export function dateToISOS(date: Date) {
-    return `${date.toISOString().split('T')[0]}`
-  }
+  el.scrollTop = el.scrollHeight
 
-
-  export function createMessageTime(aDate: Date) {
-    const localDate = new Date(aDate)
-    const date = localDate.toISOString().slice(0, 10)
-    const time = localDate.toTimeString().split(' ')[0]
-
-    return `${date} ${time}`
-  }
-
-
-  export function scrollToBottom(el: HTMLElement | null) {
-    if (!el) {
-      return;
-    }
-
-    el.scrollTop = el.scrollHeight
- 
-  } 
+}
 
 
 export function normalizeMessage(userId: number, message: IMessage) {
@@ -56,4 +56,12 @@ export function normalizeMessage(userId: number, message: IMessage) {
 
   console.log(newMessage)
   return newMessage;
+}
+
+export function generateImageUrl(imageUrl: string) {
+  if (!imageUrl) {
+    return null
+  }
+
+  return `http://localhost:5000/${imageUrl}`
 }
