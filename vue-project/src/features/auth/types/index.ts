@@ -14,18 +14,20 @@ export interface ILoginResponse {
         first_name: string
         last_name: string
         email: string
+        avatar: string | null
     } | null
 
     token: string
 }
 
 export interface IValidateData {
-	user: {
+    user: {
         id: number
         role: RoleList
         first_name: string
         last_name: string
         email: string
-	},
-	isOk: true
+        avatar: string | null
+    },
+    isOk: true
 }

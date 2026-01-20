@@ -101,6 +101,10 @@
           />
         </el-select>
       </el-form-item>
+
+      <el-form-item  v-if="setVisibleElement([RoleList.MENTOR])" label="Мои навыки">
+        <el-input-tag v-model="form.tags"/>
+      </el-form-item>
   
       <el-form-item label="Статус" prop="status">
         <el-select v-model="form.status">
@@ -173,10 +177,11 @@ const form = reactive({
     phone: source.user.phone,
     status: source.user.status,
 
-    learn_direction: source.profile.learn_direction,
-    learn_directions: source.profile.learn_directions ?? [],
-    mentorId: source.profile.mentorId ?? null,
-    level: source.profile.level
+    learn_direction: source.profile?.learn_direction,
+    learn_directions: source.profile?.learn_directions ?? [],
+    mentorId: source.profile?.mentorId ?? null,
+    level: source.profile?.level,
+    tags: source.profile.tags
 }) as IUserUpdateForm
 
 const rules: FormRules = {

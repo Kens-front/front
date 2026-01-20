@@ -4,7 +4,7 @@
           <span>MentMind</span>
 
           <div class="info">
-              <el-avatar :icon="UserFilled" />
+              <el-avatar :icon="UserFilled" :src="avatar" />
 
               <span>
                 {{ authStore.userData.user?.first_name }}
@@ -15,7 +15,10 @@
         <el-scrollbar>
           <ul>
             <li v-for="value of navigation">
-                <RouterLink v-if="value.href !== Navigation.CHATS || !chatStore.unreadMessagesCount" active-class="active" :to="value.href">{{ value.label }}</RouterLink>
+                <RouterLink v-if="value.href !== Navigation.CHATS || !chatStore.unreadMessagesCount" active-class="active" :to="value.href">
+                  <el-icon><component :is="value.icon"/></el-icon>
+                  <span>{{ value.label }}</span>
+                </RouterLink>
 
                 <RouterLink v-else active-class="active" :to="value.href">
                   <el-badge :value="chatStore.unreadMessagesCount" class="item">
@@ -37,13 +40,17 @@ import { useAuthStore } from '@/features/auth/store';
 import { useChatStore } from '@/features/chats/api/store';
 import { NAVIGATION_LINKS } from '@/features/navigation/constants';
 import { Navigation } from '@/shared/constants/navigation';
+import { generateImageUrl } from '@/shared/helpers';
 import { UserFilled } from '@element-plus/icons-vue';
 import { computed, ref } from 'vue';
 import { useRouter } from 'vue-router';
-
+ 
 const router = useRouter();
 const authStore = useAuthStore()
 const chatStore = useChatStore()
+
+const avatar = computed(() => authStore.userData.user?.avatar ? generateImageUrl(authStore.userData.user.avatar) : '');
+
 const navigation = computed(() => {
     return NAVIGATION_LINKS.filter(link => {
         const role = authStore.role;
@@ -98,7 +105,10 @@ li {
 }
 
 a {
-  display: block;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(2rem, max-content));
+  align-items: center;
+  gap: .2rem;
   padding: 10px 14px;
   border-radius: 10px;
   padding: 1rem 20px;

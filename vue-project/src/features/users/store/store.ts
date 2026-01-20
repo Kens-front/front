@@ -24,6 +24,8 @@ export const useUserStore = defineStore('users', () => {
             email: '',
             login: '',
             phone: '',
+            about: '',
+            avatar: '',
             status: USER_STATUSES.ACTIVE,
             role: RoleList.STUDENT,
         },
@@ -116,19 +118,44 @@ export const useUserStore = defineStore('users', () => {
         return userApi.update(id, { user, profile })
     }
 
-    async function updateProfile(id: number, dto: IUserUpdateForm, form: FormData, isFileChanged: string | null) {
-        if (isFileChanged || isFileChanged === '') {
-            updateProfileAvatar(form)
-        }
-
-        return Promise.all([update(id, dto)])
-
+    /**
+     * Обновление профиля пользователя
+     * 
+     * Отправляет один запрос с FormData, содержащим все данные и файл
+     * 
+     * @param id - ID пользователя
+     * @param formData - FormData с данными формы и файлом
+     * @param hasFile - флаг наличия файла (для дополнительной логики)
+     */
+    async function updateProfile(id: number, formData: FormData, hasFile: boolean) {
+        return userApi.updateProfileWithFormData(id, formData)
     }
 
+    /**
+     * Обновление только аватара профиля
+     * Используется для отдельного обновления аватара
+     */
     async function updateProfileAvatar(form: FormData) {
         return userApi.updateProfileAvatar(form)
-
     }
+
+    /**
+     * АЛЬТЕРНАТИВНЫЙ ВАРИАНТ (если бэкенд не поддерживает единый FormData):
+     * 
+     * async function updateProfile(id: number, dto: IUserUpdateForm, avatarFormData: FormData | null, hasFile: boolean) {
+     *     const promises = []
+     *     
+     *     // Обновляем данные пользователя
+     *     promises.push(update(id, dto))
+     *     
+     *     // Если есть файл, отправляем его отдельным запросом
+     *     if (hasFile && avatarFormData) {
+     *         promises.push(updateProfileAvatar(avatarFormData))
+     *     }
+     *     
+     *     return Promise.all(promises)
+     * }
+     */
 
 
 

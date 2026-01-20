@@ -112,4 +112,5 @@ export interface IUserUpdateForm {
     learn_direction: number,
     learn_directions: number[],
     mentorId: number,
+    tags: string
 }

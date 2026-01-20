@@ -36,11 +36,11 @@
             </el-form-item>
                         
             <el-form-item  v-if="setVisibleElement([RoleList.MENTOR, RoleList.STUDENT])" label="Статус">
-                {{ form.status }}
+                {{ status }}
             </el-form-item>
 
             <el-form-item  v-if="setVisibleElement([RoleList.MENTOR, RoleList.STUDENT])" label="Уровень">
-                {{ form.level }}
+                {{ level }}
             </el-form-item>
 
             
@@ -55,8 +55,21 @@
                 Ментор
             </el-form-item>
 
+            <el-form-item  v-if="setVisibleElement([RoleList.MENTOR])" label="Мои навыки">
+                <el-input-tag v-model="form.tags"/>
+            </el-form-item>
+
             <el-form-item  v-if="setVisibleElement([RoleList.MENTOR, RoleList.STUDENT])" label="Учебное направление">
-                Ментор
+                <div class="tags">
+                    <el-tag 
+                        v-for="(tag, index) in learnDirections"
+                        :key="tag.label"
+                        :type="COLORS[index]"
+                        round
+                >
+                        {{ tag.label }}
+                    </el-tag>
+                </div>
             </el-form-item>
 
             <div class="submit">
@@ -69,38 +82,31 @@
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, ref, watch, type ComputedRef } from 'vue'
-import { Delete, Download, Plus, ZoomIn } from '@element-plus/icons-vue'
+import { computed, reactive, ref, watch } from 'vue'
+import { Plus } from '@element-plus/icons-vue'
 import { ElMessageBox } from 'element-plus'
-
  
 import { useUserStore } from '../store/store'
-import { RoleList } from '../types'
+import { RoleList, USER_LEVEL } from '../types'
 import { useSetVisibleElement } from '@/features/common/composables/set-visible-element'
 import { generateImageUrl } from '@/shared/helpers'
-import { miss } from 'vue-router/dist/experimental/index.mjs'
 import { notifySuccess } from '@/shared/config/notifications'
+import { COLORS } from '@/shared/constants/colors'
+import { MENTOR_LEVELS, USER_LEVELS, USER_STATUSES } from '../constants'
 
 interface IProps {
     role: RoleList | undefined
     id: number
+    learnDirections: any [] | boolean
 }
 
-const {role, id} = defineProps<IProps>()
+const {role, id, learnDirections} = defineProps<IProps>()
 
 const {setVisibleElement} = useSetVisibleElement();
 
 
 const userStore = useUserStore()
-
-
-const handlePreview = () => {
-  ElMessageBox({
-    message: `<img src="${imageUrl.value}" style="width:100%" />`,
-    dangerouslyUseHTMLString: true,
-    showConfirmButton: false
-  })
-}
+ 
 const source = userStore.updateUser
 
 
@@ -112,6 +118,7 @@ const avatarUrl = computed(() => {
     return imageUrl.value ? imageUrl.value : generateImageUrl(source.user.avatar)
 })
 
+ 
 const form = reactive({
     first_name: source.user.first_name,
     last_name: source.user.last_name,
@@ -124,54 +131,144 @@ const form = reactive({
     learn_direction: source.profile?.learn_direction,
     learn_directions: source.profile?.learn_directions ?? [],
     mentorId: source.profile?.mentorId ?? null,
-    level: source.profile?.level
+    level: source.profile?.level,
+    tags: source.profile?.tags
 })
+const status = computed(() => USER_STATUSES.find(item => item.value === form.status)?.label)
+const level = computed(() =>  USER_LEVELS.find(item => item.value === form.level)?.label)
 
- 
 
-
-const ROLE_FORMDATA = {
-    student: {
-        user: ['avatar', 'first_name', 'last_name', 'phone', 'email', 'about'],
-        profile: []
-    },
-    admin: {
-        user: ['avatar', 'first_name', 'last_name', 'phone', 'email', 'about'],
-        profile: []
-    },
-    mentor: {
-        user: ['avatar', 'first_name', 'last_name', 'phone', 'email', 'about'],
-        profile: []
-    }
-}
-
-const selectedFormdata = computed(() => {
-    if (!role) {
-        return false
-    }
-    return ROLE_FORMDATA[role]
-}) 
-
+/**
+ * Отправка формы обновления профиля
+ * 
+ * ВАРИАНТ 1 (ТЕКУЩИЙ): Все данные в одном FormData запросе
+ * Этот метод отправляет все данные формы (текстовые поля + файл аватара) 
+ * в одном FormData объекте. Это стандартный и наиболее корректный подход для форм с файлами.
+ * 
+ * ВАЖНО: Бэкенд должен поддерживать прием multipart/form-data на эндпоинте /user/full/:id
+ * и корректно обрабатывать как текстовые поля, так и файл.
+ * 
+ * Преимущества:
+ * - Один HTTP запрос вместо двух
+ * - Атомарность операции (всё обновляется вместе)
+ * - Стандартный подход для форм с файлами
+ */
 async function onSubmit() {
     try {
         const formData = new FormData()
  
-        if (!selectedFormdata.value) {
-            return;
+        const payload: Record<'user' | 'profile' , Record<string, string | number | number [] | string []>> = {
+            user: {},
+            profile: {},
         }
-
-        if (imageFile.value && imageFile.value) {
+        // Добавляем файл аватара, если он был выбран
+        if (imageFile.value) {
             formData.append('avatar', imageFile.value)   
         }
 
+        // Добавляем все текстовые поля формы
+        // formData.append('first_name', form.first_name || '')
+        // formData.append('last_name', form.last_name || '')
+        // formData.append('email', form.email || '')
+        // formData.append('phone', form.phone || '')
 
-        await userStore.updateProfile(id, {...form, role: role || ''}, formData, imageUrl.value)
-
-        notifySuccess('Обновление прошло успешно');
-    } catch {
+        payload.user['first_name'] = form.first_name || ''
+        payload.user['last_name'] = form.last_name || ''
+        payload.user['email'] = form.email || ''
+        payload.user['phone'] = form.phone || ''
         
+        // Добавляем поля, специфичные для роли
+        if (form.about) {
+            payload.user['about'] = form.about || ''
+            // formData.append('about', form.about)
+        }
+        
+        if (form.status) {
+            // formData.append('status', form.status)
+            payload.user['status'] = form.status || ''
+        }
+        
+        if (form.level) {
+            // formData.append('level', form.level)
+            payload.profile['level'] = form.level || ''
+        }
+
+        // Добавляем роль
+        if (role) {
+            payload.user['role'] = role || ''
+            // formData.append('role', role)
+        }
+
+        // Добавляем специфичные для профиля поля
+        if (form.learn_direction) {
+            payload.profile['learn_direction'] = form.learn_direction || ''
+            // formData.append('learn_direction', String(form.learn_direction))
+        }
+        
+        if (form.learn_directions && form.learn_directions.length > 0) {
+            payload.profile['learn_directions'] = form.learn_directions || ''
+            // formData.append('learn_directions', JSON.stringify(form.learn_directions))
+        }
+        
+        if (form.mentorId) {
+            payload.profile['mentorId'] = form.mentorId || ''
+            // formData.append('mentorId', String(form.mentorId))
+        }
+
+        if (form.tags) {
+            payload.profile['tags'] = Array.isArray(form.tags) ? form.tags.join(', ') : form.tags
+            // formData.append('mentorId', String(form.mentorId))
+        }
+
+        formData.append('user', JSON.stringify(payload.user));
+        formData.append('profile', JSON.stringify(payload.profile));
+
+        await userStore.updateProfile(id, formData, imageFile.value !== null)
+
+        notifySuccess('Обновление прошло успешно')
+    } catch (error) {
+        console.error('Ошибка при обновлении профиля:', error)
     }
 }
+
+/**
+ * АЛЬТЕРНАТИВНЫЙ ВАРИАНТ 2: Два отдельных запроса
+ * 
+ * Используйте этот вариант, если бэкенд НЕ поддерживает прием всех данных 
+ * в одном multipart/form-data запросе.
+ * 
+ * async function onSubmit() {
+ *     try {
+ *         // Отправляем текстовые данные как обычный объект
+ *         const dto = {
+ *             first_name: form.first_name,
+ *             last_name: form.last_name,
+ *             email: form.email,
+ *             phone: form.phone,
+ *             about: form.about,
+ *             status: form.status,
+ *             level: form.level,
+ *             learn_direction: form.learn_direction,
+ *             learn_directions: form.learn_directions,
+ *             mentorId: form.mentorId,
+ *             role: role || ''
+ *         }
+ * 
+ *         // Создаем FormData только для файла
+ *         const avatarFormData = new FormData()
+ *         if (imageFile.value) {
+ *             avatarFormData.append('avatar', imageFile.value)
+ *         }
+ * 
+ *         // Отправляем данные (store обработает два запроса)
+ *         await userStore.updateProfile(id, dto, avatarFormData, imageFile.value !== null)
+ * 
+ *         notifySuccess('Обновление прошло успешно')
+ *     } catch (error) {
+ *         console.error('Ошибка при обновлении профиля:', error)
+ *     }
+ * }
+ */
  
 const handleChange = (file: any) => {
   imageFile.value = file.raw
@@ -188,6 +285,9 @@ watch(userStore.updateUser, async () => {
         phone: source.user.phone,
         status: source.user.status,
         level: source.profile?.level,
+        avatar: source.user?.avatar,
+        about: source.user?.about,
+        tags: !Array.isArray(source.profile.tags) && source.profile.tags  ? source.profile.tags?.split(', ') : null,
 
         learn_direction: source.profile?.learn_direction,
         learn_directions: source.profile?.learn_directions ?? [],
@@ -201,7 +301,7 @@ watch(userStore.updateUser, async () => {
     &_form {
         position: relative;
         display: grid;
-        grid-template-columns: 1fr 2fr;
+        grid-template-columns: 1fr 3fr;
         column-gap: 2rem;
     }
 }
@@ -264,5 +364,21 @@ watch(userStore.updateUser, async () => {
     & textarea {
         height: 100%;
     }
+}
+
+.image {
+    object-fit: cover;
+
+    &-wrapper {
+        display: flex;
+        height: 100%;
+    }
+}
+
+.tags {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(5rem, max-content));
+    column-gap: .4rem;
+    width: 100%;
 }
 </style>

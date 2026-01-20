@@ -1,16 +1,18 @@
 <template>
-    <section>
-        <ul>
-            <li
-                v-for="homework of homeWorks"
-                :key="homework.id"
-            >
-                <RouterLink :to="`/homeworks/${homework.id}`">
-                    <HomeWork :homework="homework"/>
-                </RouterLink>
-            </li>
-        </ul>
-    </section>
+    <EmptyContainer>
+        <section v-if="homeWorks.length">
+            <ul>
+                <li
+                    v-for="homework of homeWorks"
+                    :key="homework.id"
+                >
+                    <RouterLink :to="`/homeworks/${homework.id}`">
+                        <HomeWork :homework="homework"/>
+                    </RouterLink>
+                </li>
+            </ul>
+        </section>
+    </EmptyContainer>
 </template>
 
 <script setup lang="ts">
@@ -21,6 +23,7 @@ import {  onMounted, ref } from 'vue';
  
 import HomeWork from '@/entities/homework/HomeWork.vue';
 import { RouterLink } from 'vue-router';
+import EmptyContainer from '../common/EmptyContainer.vue';
  
 const homeWorks = ref<IHomework []>([])
 

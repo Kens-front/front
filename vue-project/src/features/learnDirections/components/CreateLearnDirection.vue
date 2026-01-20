@@ -2,19 +2,28 @@
     <el-form 
         ref="formRef"
         class="form"
+        label-position="top"
         :rules="rules"
         :model="form"
         @submit.prevent="create" 
     >
-        <el-form-item prop="title">
+        <el-form-item label="Учебное направление">
             <el-input 
                 v-model="form.title" 
-                placeholder="Введите название учебного направления..."
+                placeholder="Введите название учебного направления, например Javascript..."
                 data-testid="learn-direction-input"
             />
         </el-form-item>
 
-        <el-button native-type="submit" data-testid="learn-direction-submit">Создать</el-button>
+        <el-form-item>
+            <el-button 
+                native-type="submit" 
+                data-testid="learn-direction-submit"
+                :style="{width: '100%'}"
+            >
+                Создать
+            </el-button>
+        </el-form-item>
     </el-form>
 </template>
 
@@ -65,7 +74,8 @@ async function create() {
 <style lang="scss" scoped>
 .form {
     display: grid;
-    grid-template-columns: 80% 1fr;
+    grid-template-columns: 90% 1fr;
+    align-items: end;
     column-gap: 1rem;
 }
 </style>

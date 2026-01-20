@@ -3,30 +3,24 @@
         <div>
             <h1>Чаты</h1>
         </div>
-        <el-scrollbar class="list">
 
-                            <!-- <el-card v-for="chat of chatStore.chats" class="card">
-                <div class="chat">
-                    <span>{{ chat.companionName }}</span>
-                    <span v-if="chat.lastMessageText || chat.lastMessageText === null">{{ getMessageText(chat) }}</span>
-                </div>
-
-                <RouterLink class="link" :to="`/chats/${chat.id}`"/>
-            </el-card> -->
-
-            <ChatItem 
-                v-for="chat of chatStore.chats"
-                :key="chat.id"
-                :chat="{...chat, lastMessage: getMessageText(chat)}"
-                @select="openChatPage($event.chat)"
-            />
-        </el-scrollbar>
+        <EmptyContainer>
+            <el-scrollbar v-if="chatStore.chats.length" class="list">
+                <ChatItem 
+                    v-for="chat of chatStore.chats"
+                    :key="chat.id"
+                    :chat="{...chat, lastMessage: getMessageText(chat)}"
+                    @select="openChatPage($event.chat)"
+                    />
+                </el-scrollbar>
+        </EmptyContainer>
     </div>
 </template>
 
 <script lang="ts" setup>
 import { useChatStore } from '@/features/chats/api/store';
 import type { IChat } from '@/features/chats/api/types';
+import EmptyContainer from '@/widgets/common/EmptyContainer.vue';
 import { BaseContainer, ChatItem } from '@mobilon-dev/chotto';
 import { onMounted } from 'vue';
 import { useRouter } from 'vue-router';

@@ -2,7 +2,11 @@
     <div class="page">
         <el-scrollbar>
             <UpdateUserForm>
-                <UpdateProfile :role="role" :id="authStore.userData?.user?.id || 0"/>
+                <UpdateProfile 
+                    :role="role" 
+                    :id="authStore.userData?.user?.id || 0"
+                    :learn-directions="directions"
+                />
             </UpdateUserForm>
         </el-scrollbar>
     </div>
@@ -25,11 +29,41 @@ const authStore = useAuthStore()
 const userStore = useUserStore();
 const learnDirection = useLearnDirectionStore()
 
+const directionsByRole = {
+    [RoleList.MENTOR]: 'learn_directions',
+    [RoleList.STUDENT]: 'learn_direction',
+    [RoleList.ADMIN]: null,
+}
+ 
 const role = computed(() => authStore.userData.user?.role)
+
+
+
+const directions = computed(() => {
+    if (!role.value) {
+        return false
+    }
+
+    const titleDirection = directionsByRole[role.value]
+
+
+    if (!titleDirection) {
+        return false
+    }
+
+    //@ts-ignore
+    const directionData = userStore.updateUser.profile[titleDirection];
+
+    if (directionData && typeof directionData === 'number') {
+        return [learnDirection.options.find(option => option.value === directionData)];
+    }
+ 
+    return learnDirection.options.filter(option => directionData?.includes(option.value)) || false;
+})
 onMounted(async () => {
     try {
  
-        Promise.allSettled([userStore.getProfile()])
+        Promise.allSettled([userStore.getProfile(), learnDirection.getAll()])
     } catch {
 
     }

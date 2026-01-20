@@ -8,6 +8,7 @@ interface IMentor {
     mentorId: number
     learn_directions: number[]
     level: USER_LEVEL
+    tags: string[] | string
 }
 
 interface IStudentProfile {
@@ -23,6 +24,7 @@ interface IUserApi {
     getOne: (id: number) => Promise<AxiosResponse<IUserFull>>
     getProfile: () => Promise<AxiosResponse<IUserFull>>
     updateProfileAvatar: (formData: FormData) => Promise<AxiosResponse<IUserFull>>
+    updateProfileWithFormData: (id: number, formData: FormData) => Promise<AxiosResponse<{ isOk: true }>>
 }
 
 
@@ -46,6 +48,14 @@ export const userApi: IUserApi = {
 
     updateProfileAvatar(formData) {
         return axiosInstance.patch('/user/profile/avatar', formData, {
+            headers: {
+                'Content-Type': 'multipart/form-data'
+            }
+        })
+    },
+
+    updateProfileWithFormData(id, formData) {
+        return axiosInstance.patch(`/user/full/${id}`, formData, {
             headers: {
                 'Content-Type': 'multipart/form-data'
             }

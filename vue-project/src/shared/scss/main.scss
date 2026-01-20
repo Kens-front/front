@@ -4,7 +4,7 @@
     --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     --font-heading: 'Playfair Display', serif;
 
-    --color-text-main: #111111;
+    --color-text-main: #505475;
     --color-text-muted: #6B6B6B;
     --color-text-light: #9A9A9A;
 
@@ -75,7 +75,7 @@ h4 {
 }
 
 h1 {
-    font-size: clamp(40px, 5vw, 56px);
+    font-size: clamp(40px, 5vw, 48px);
     font-weight: 600;
 }
 
