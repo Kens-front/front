@@ -1,7 +1,7 @@
 <template>
     <EmptyContainer>
         <section v-if="homeWorks.length">
-            <ul>
+            <ul class="list">
                 <li
                     v-for="homework of homeWorks"
                     :key="homework.id"
@@ -59,6 +59,11 @@ onMounted(async () => {
 
 .icon {
     grid-area: icon;
+}
+
+.list {
+    display: grid;
+    row-gap: 1rem;
 }
 
 </style>

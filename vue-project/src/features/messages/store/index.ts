@@ -22,6 +22,10 @@ export const useMessageStore = defineStore('message', () => {
         const { data } = await messageApi.create({chatId, text})
     }
 
+    async function readMessages(chatId: number, lastMessageId: number) {
+        const { data } = await messageApi.read(chatId, lastMessageId)
+    }
+
     function addMessage(userId: number, aMessage: IMessage) {
         const message = normalizeMessage(userId, aMessage);
         messages.value.push(message)
@@ -31,6 +35,7 @@ export const useMessageStore = defineStore('message', () => {
         messages, 
         getAll,
         create,
-        addMessage
+        addMessage,
+        readMessages
     }
 })

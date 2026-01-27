@@ -58,10 +58,24 @@ export function normalizeMessage(userId: number, message: IMessage) {
   return newMessage;
 }
 
-export function generateImageUrl(imageUrl: string) {
+export function generateImageUrl(imageUrl: string | undefined | null) {
   if (!imageUrl) {
-    return null
+    return;
   }
 
   return `http://localhost:5000/${imageUrl}`
+}
+
+
+
+export function tagsFromBackend(value?: string | null): string[] {
+  if (!value) return []
+  return value
+    .split(',')
+    .map(t => t.trim())
+    .filter(Boolean)
+}
+
+export function tagsToBackend(tags: string[]): string {
+  return tags.join(', ')
 }

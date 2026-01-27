@@ -1,10 +1,10 @@
 import { Navigation } from '@/shared/constants/navigation';
 import type { RouteRecordRaw } from 'vue-router';
- 
+
 
 const Auth = () => import('@/layouts/AuthLayout.vue');
 const Home = () => import('@/layouts/MainLayout.vue');
- 
+
 const routes: RouteRecordRaw[] = [
   {
     path: '/',
@@ -79,7 +79,7 @@ const routes: RouteRecordRaw[] = [
     component: Home,
     children: [
       { path: '', component: () => import('@/pages/payouts/MentorPayoutsPage.vue') },
- 
+
     ],
     meta: { requiresAuth: true },
   },
@@ -89,7 +89,7 @@ const routes: RouteRecordRaw[] = [
     component: Home,
     children: [
       { path: '', component: () => import('@/pages/payouts/StudentPayoutsPage.vue') },
- 
+
     ],
     meta: { requiresAuth: true },
   },
@@ -101,7 +101,7 @@ const routes: RouteRecordRaw[] = [
       { path: '', component: () => import('@/pages/homeworks/HomeWorksPage.vue') },
       { path: ':id', component: () => import('@/pages/homeworks/HomeWorkPage.vue') },
       { path: 'create', component: () => import('@/pages/homeworks/CreateHomeWorkPage.vue') },
- 
+
     ],
     meta: { requiresAuth: true },
   },
@@ -115,7 +115,16 @@ const routes: RouteRecordRaw[] = [
     meta: { requiresAuth: true },
   },
 
- 
+  {
+    path: Navigation.GROUPS,
+    component: Home,
+    children: [
+      { path: '', component: () => import('@/pages/persons/GroupsPage.vue') },
+    ],
+    meta: { requiresAuth: true },
+  },
+
+
 ];
 
 export default routes;

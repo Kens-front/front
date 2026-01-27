@@ -1,9 +1,13 @@
 <template>
     <div class="layout">  
       <Aside/>
+
+ 
       <main class="main">
         <BaseContainer>
-          <RouterView />
+          <el-scrollbar>
+              <RouterView />
+          </el-scrollbar>
         </BaseContainer>
       </main>
     </div>
@@ -55,5 +59,7 @@ watch(
     background: var(--surface);
 
   }
+
+ 
   </style>
   

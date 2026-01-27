@@ -5,14 +5,14 @@
         </div>
 
         <EmptyContainer>
-            <el-scrollbar v-if="chatStore.chats.length" class="list">
+            <div v-if="chatStore.chats.length" class="list">
                 <ChatItem 
                     v-for="chat of chatStore.chats"
                     :key="chat.id"
                     :chat="{...chat, lastMessage: getMessageText(chat)}"
                     @select="openChatPage($event.chat)"
                     />
-                </el-scrollbar>
+            </div>
         </EmptyContainer>
     </div>
 </template>

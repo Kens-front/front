@@ -1,3 +1,4 @@
+import type { LESSON_TYPES } from "@/features/lessons/types"
 import type { TProfile } from "../api"
 import type { IMentorProfile, IStudentProfile } from "../store/store"
 
@@ -108,9 +109,10 @@ export interface IUserUpdateForm {
     role: string
     about: string
     level: USER_LEVEL
-
+ 
+    lessonFormat: LESSON_TYPES
     learn_direction: number,
     learn_directions: number[],
     mentorId: number,
-    tags: string
+    tags: string[]
 }

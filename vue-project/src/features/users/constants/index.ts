@@ -1,3 +1,4 @@
+import { LESSON_TYPES } from "@/features/lessons/types"
 
 
 export const USER_STATUSES = [
@@ -16,4 +17,9 @@ export const USER_LEVELS = [
     { label: 'Бодрый Джуниор', value: 'junior' },
     { label: 'Уверенный Миддл', value: 'middle' },
     { label: 'Крепкий Сеньор', value: 'senior' },
+]
+
+export const USER_LESSON_FORMATS = [
+    {label: 'Идивидуальный', value: LESSON_TYPES.BASE},
+    {label: 'Групповой', value: LESSON_TYPES.MULTIPLE},
 ]

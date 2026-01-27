@@ -1,8 +1,6 @@
 <template>
-    <div>
-        <div>
-            Занятия
-        </div>
+    <div class="page">
+      <h1>Занятия</h1>
 
         <HomeworkList/>
     </div>

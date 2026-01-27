@@ -9,6 +9,7 @@ export const NAVIGATION_LINKS = [
     { label: 'Учебные направления', href: Navigation.LEARN_DIRECTIONS, roles: [RoleList.ADMIN], icon: TrendCharts },
     { label: 'Менторы', href: Navigation.MENTORS, roles: [RoleList.ADMIN], icon: Avatar },
     { label: 'Студенты', href: Navigation.STUDENTS, roles: [RoleList.ADMIN], icon: School },
+    { label: 'Группы', href: Navigation.GROUPS, roles: [RoleList.ADMIN, RoleList.MENTOR], icon: School },
     { label: 'Мои студенты', href: Navigation.STUDENTS, roles: [RoleList.MENTOR], icon: UserFilled },
     { label: 'Рабочий график', href: Navigation.SLOTS, roles: [RoleList.MENTOR], icon: Calendar },
     { label: 'Занятия', href: Navigation.LESSONS, roles: [], icon: Suitcase },

@@ -10,7 +10,7 @@
                     >
                         <text-message 
                             :message-id="value.id"
-                            :message="{...value, messageId: value.id, messageStatus: value.status}"
+                            :message="{...value, messageId: value.id, messageStatus: value.status, avatar: generateImageUrl(authStore.userData?.user?.avatar || undefined)}"
                             :reactions-enabled="false"
                             data-cy="message-item"
                         />
@@ -27,7 +27,7 @@ import { useGetMessages } from '@/features/common/composables/get-messages.compo
 import { useMessageStore } from '@/features/messages/store';
 import type { ICreateMessageDto } from '@/features/messages/types';
 import { notifySuccess } from '@/shared/config/notifications';
-import { scrollToBottom } from '@/shared/helpers';
+import { generateImageUrl, scrollToBottom } from '@/shared/helpers';
 import { ChatInput, TextMessage } from '@mobilon-dev/chotto';
 import { nextTick, onMounted, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
@@ -55,9 +55,12 @@ async function onSend(message:ICreateMessageDto) {
 
 
 function sendRead(lastMessageId: number) {
-  // socket.emit("message:read", { chatId: props.chatId, lastMessageId })
-  // или await api.post("/messages/read", { chatId: props.chatId, lastMessageId })
-  console.log("READ:", lastMessageId);
+
+    if (typeof id === 'string') {
+        messageStore.readMessages(Number(id), lastMessageId)
+        console.log("READ:", lastMessageId);
+    }
+ 
 }
 
 const isOwn = (messageId: number) => {
@@ -75,9 +78,9 @@ const { register, unobserveAll } = useMessageReadObserver(sendRead, {
 
 watch(() => messageStore.messages, async () => {
     await nextTick();
-    // if(scroll.value) {
-    //     scrollToBottom(scroll.value.wrapRef);
-    // }
+    if(scroll.value) {
+        scrollToBottom(scroll.value.wrapRef);
+    }
 }, {deep: true, flush: 'post'})
  
 onMounted(async () => {
@@ -93,7 +96,7 @@ onMounted(async () => {
 .page {
     display: grid;
     grid-template-rows: 100%;
-    height: 100%;
+    height: calc(100vh - 4rem);
 }
 
 .chat {

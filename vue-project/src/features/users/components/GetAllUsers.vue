@@ -11,6 +11,7 @@
                 :prop="column.props"
                 :label="column.label" 
                 :width="column.width" 
+                sortable
             />
 
             <el-table-column fixed="right" label="Действия">
@@ -34,9 +35,10 @@ import { RoleList, type IUser, type IUserColumn } from '../types';
 interface IProps {
     role: RoleList
     columns: IUserColumn []
+    onlyGroup?: number
 }
 
-const {role, columns} = defineProps<IProps>();
+const {role, columns, onlyGroup} = defineProps<IProps>();
 const usersStore = useUserStore();
  
 function createLink(row: IUser) {
@@ -48,7 +50,7 @@ function getStudent(index: number) {
 }
 onMounted(() => {
     try {
-        usersStore.getAll({role});
+        usersStore.getAll({role, onlyGroup});
     } catch {
 
     }

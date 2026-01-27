@@ -85,8 +85,9 @@ onMounted(async () => {
 
 .wrap {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
     column-gap: 1rem;
+    width: 100%;
  
 }
 

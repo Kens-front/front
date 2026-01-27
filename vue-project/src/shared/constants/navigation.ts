@@ -12,5 +12,6 @@ export enum Navigation {
     STUDENT_PAYOUTS = '/student-payouts',
     HOMEWORKS = '/homeworks',
     CREATE_HOMEWORKS = '/homeworks/create',
-    PROFILE = '/profile'
+    PROFILE = '/profile',
+    GROUPS = '/groups'
 }

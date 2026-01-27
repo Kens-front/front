@@ -116,6 +116,17 @@
           />
         </el-select>
       </el-form-item>
+
+      <el-form-item label="Тип занятия" prop="lessonFormat">
+        <el-select v-model="form.lessonFormat">
+          <el-option
+            v-for="item of USER_LESSON_FORMATS"
+            :key="item.label"
+            :label="item.label"
+            :value="item.value"
+          />
+        </el-select>
+      </el-form-item>
   
       <el-form-item label="Действие">
         <div class="actions">
@@ -145,11 +156,13 @@ import { useUserStore } from '../store/store'
 import { useLearnDirectionStore } from '@/features/learnDirections/store'
 import { RoleList, type IUser, type IUserUpdateForm } from '../types'
 import { userApi } from '../api'
-import { MENTOR_LEVELS, USER_STATUSES } from '../constants'
+import { MENTOR_LEVELS, USER_LESSON_FORMATS, USER_STATUSES } from '../constants'
 import { notifySuccess } from '@/shared/config/notifications'
 import AddBonusLesson from '@/features/lesson-package/components/AddBonusLesson.vue'
 import { useSetVisibleElement } from '@/features/common/composables/set-visible-element'
 import { lessonPackageApi } from '@/features/lesson-package/api'
+import { tagsFromBackend } from '@/shared/helpers'
+import { LESSON_STATUS, LESSON_TYPES } from '@/features/lessons/types'
 
 interface IProps {
     id: number
@@ -181,7 +194,8 @@ const form = reactive({
     learn_directions: source.profile?.learn_directions ?? [],
     mentorId: source.profile?.mentorId ?? null,
     level: source.profile?.level,
-    tags: source.profile.tags
+    tags: tagsFromBackend(source.profile?.tags),
+    lessonFormat: source.profile?.lessonFormat
 }) as IUserUpdateForm
 
 const rules: FormRules = {
@@ -254,6 +268,7 @@ watch(userStore.updateUser, async () => {
         learn_direction: source.profile.learn_direction,
         learn_directions: source.profile.learn_directions ?? [],
         mentorId: source.profile.mentorId ?? null,
+        lessonFormat: source.profile?.lessonFormat ?? null
     })
 })
 </script>

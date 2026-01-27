@@ -1,7 +1,8 @@
 import { defineStore } from "pinia";
 import { computed, reactive, ref, type Reactive } from "vue";
-import { RoleList, USER_STATUSES, type IUpdateUserFull, type IUser, type IUserForm, type IUserFull, type IUserUpdateForm, type TUserFull, type TUserFullSpread } from "../types";
+import { RoleList, USER_LEVEL, USER_STATUSES, type IUpdateUserFull, type IUser, type IUserForm, type IUserFull, type IUserUpdateForm, type TUserFull, type TUserFullSpread } from "../types";
 import { userApi, type TProfile } from "../api";
+import type { LESSON_TYPES } from "@/features/lessons/types";
 
 
 export interface IMentorProfile {
@@ -12,6 +13,7 @@ export interface IMentorProfile {
 export interface IStudentProfile {
     learn_direction: []
     user: TUserFull
+    lessonFormat: LESSON_TYPES
 }
 
 export const useUserStore = defineStore('users', () => {
@@ -94,7 +96,7 @@ export const useUserStore = defineStore('users', () => {
     }
 
     async function update(id: number, form: IUserUpdateForm) {
-        const { first_name, last_name, email, about, login, phone, status, learn_direction, learn_directions, mentorId, level } = form
+        const { first_name, last_name, email, about, login, phone, status, learn_direction, learn_directions, mentorId, level, lessonFormat } = form
 
         const user = {
             first_name,
@@ -106,13 +108,17 @@ export const useUserStore = defineStore('users', () => {
             about,
         }
 
-        const profile = {
+        const profile: { 
+            [x: string]: number | number[] | USER_LEVEL | LESSON_TYPES;
+            level: USER_LEVEL;
+        } = {
             [updateUser.user.role === RoleList.MENTOR ? 'learn_directions' : 'learn_direction']: updateUser.user.role === RoleList.MENTOR ? learn_directions : learn_direction,
             level
         }
 
         if (updateUser.user.role === RoleList.STUDENT) {
             profile.mentorId = mentorId
+            profile.lessonFormat = lessonFormat
         }
 
         return userApi.update(id, { user, profile })

@@ -7,6 +7,7 @@ import { axiosInstance } from "@/shared/config/axios";
 interface IMessageApi {
     get: (chatId: number) => Promise<AxiosResponse<IMessage []>>
     create: (message: ICreateMessageDto) => Promise<AxiosResponse<IMessage>>
+    read: (chatId: number, lastMessageId: number) => Promise<AxiosResponse<IMessage>>
 }
 
 export const messageApi: IMessageApi = {
@@ -16,5 +17,9 @@ export const messageApi: IMessageApi = {
 
     create(message) {
         return axiosInstance.post(`/messages`, message)
+    },
+
+    read(chatId, lastMessageId) {
+        return axiosInstance.patch(`/messages/read`, {chatId, lastMessageId})
     },
 }

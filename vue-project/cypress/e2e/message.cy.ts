@@ -1,4 +1,4 @@
-
+ 
 const io = require('socket.io-client');
 
 describe('Chat page — load messages', () => {
@@ -15,7 +15,7 @@ describe('Chat page — load messages', () => {
       }).as('getMessages')
   
       cy.visit('/chats/1')
-  
+      cy
       cy.wait('@getMessages')
   
       cy.get('[data-cy="message-item"]').should('have.length', 2)
@@ -51,6 +51,4 @@ describe('Chat page — load messages', () => {
         // cy.contains('Новое сообщение')
       })
   })
-  
  
-  

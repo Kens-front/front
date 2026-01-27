@@ -1,8 +1,6 @@
 <template>
-    <div>
-        <div>
-            <h1>Выплаты менторам</h1>
-        </div>
+    <div class="page">
+        <h1>Выплаты менторам</h1>
         
         <MentorPayoutFilter/>
         

@@ -1,6 +1,7 @@
 import type { AxiosResponse } from "axios";
 import type { IUpdateUserFull, IUser, IUserForm, IUserFull, TUserFull, USER_LEVEL } from "../types";
 import { axiosInstance } from "@/shared/config/axios";
+import type { LESSON_TYPES } from "@/features/lessons/types";
 
 
 
@@ -8,11 +9,12 @@ interface IMentor {
     mentorId: number
     learn_directions: number[]
     level: USER_LEVEL
-    tags: string[] | string
+    tags: string
 }
 
 interface IStudentProfile {
     learn_direction: number
+    lessonFormat: LESSON_TYPES
 }
 
 export type TProfile = IMentor & IStudentProfile

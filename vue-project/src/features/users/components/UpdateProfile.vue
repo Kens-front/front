@@ -89,7 +89,7 @@ import { ElMessageBox } from 'element-plus'
 import { useUserStore } from '../store/store'
 import { RoleList, USER_LEVEL } from '../types'
 import { useSetVisibleElement } from '@/features/common/composables/set-visible-element'
-import { generateImageUrl } from '@/shared/helpers'
+import { generateImageUrl, tagsFromBackend, tagsToBackend } from '@/shared/helpers'
 import { notifySuccess } from '@/shared/config/notifications'
 import { COLORS } from '@/shared/constants/colors'
 import { MENTOR_LEVELS, USER_LEVELS, USER_STATUSES } from '../constants'
@@ -132,7 +132,7 @@ const form = reactive({
     learn_directions: source.profile?.learn_directions ?? [],
     mentorId: source.profile?.mentorId ?? null,
     level: source.profile?.level,
-    tags: source.profile?.tags
+    tags: tagsFromBackend(source.profile?.tags),
 })
 const status = computed(() => USER_STATUSES.find(item => item.value === form.status)?.label)
 const level = computed(() =>  USER_LEVELS.find(item => item.value === form.level)?.label)
@@ -215,9 +215,8 @@ async function onSubmit() {
             // formData.append('mentorId', String(form.mentorId))
         }
 
-        if (form.tags) {
-            payload.profile['tags'] = Array.isArray(form.tags) ? form.tags.join(', ') : form.tags
-            // formData.append('mentorId', String(form.mentorId))
+        if (form.tags.length > 0) {
+            payload.profile['tags'] = tagsToBackend(form.tags)
         }
 
         formData.append('user', JSON.stringify(payload.user));
@@ -287,7 +286,7 @@ watch(userStore.updateUser, async () => {
         level: source.profile?.level,
         avatar: source.user?.avatar,
         about: source.user?.about,
-        tags: !Array.isArray(source.profile.tags) && source.profile.tags  ? source.profile.tags?.split(', ') : null,
+        tags: tagsFromBackend(source.profile?.tags),
 
         learn_direction: source.profile?.learn_direction,
         learn_directions: source.profile?.learn_directions ?? [],

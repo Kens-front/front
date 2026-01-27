@@ -50,7 +50,7 @@ import { EHomeworkStatus } from '@/features/homeworks/types';
 import { RoleList } from '@/features/users/types';
 import { notifySuccess } from '@/shared/config/notifications';
 import CodeEditor from '@/shared/ui/CodeEditor.vue';
-import { computed, onMounted } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 
 const route = useRoute()
@@ -58,25 +58,24 @@ const route = useRoute()
 const homeworkId = route.params.id;
 const homeworkStore = useHomeWorkStore()
 const {setVisibleElement} = useSetVisibleElement()
+
+const HOMERWORK_STATUSES_INDEXES: Record<EHomeworkStatus, number> = {
+    [EHomeworkStatus.PENDING]: 0,
+    [EHomeworkStatus.CHECKING]: 1,
+    [EHomeworkStatus.COMPLETED]:3,
+}
 const activeStep = computed(() => {
-    if (homeworkStore.homework.status === EHomeworkStatus.COMPLETED) {
-        return 3
-    }
-
-    if (homeworkStore.homework.createAt !== homeworkStore.homework.updateAt ) {
-        return 1
-    }
-
-    return 0
+    return HOMERWORK_STATUSES_INDEXES[homeworkStore.homework.status]
+ 
 })
 
-
+// const activeStep = ref(0)
 async function onClick() {
  
     try {
         if (typeof homeworkId === 'string') {
             console.log(homeworkId);
-            await homeworkStore.update(Number(homeworkId), {initialCode: homeworkStore.homework.initialCode})
+            await homeworkStore.update(Number(homeworkId), {status: EHomeworkStatus.CHECKING, initialCode: homeworkStore.homework.initialCode})
             notifySuccess('Задание успешно отправлено')
         }
     } catch {

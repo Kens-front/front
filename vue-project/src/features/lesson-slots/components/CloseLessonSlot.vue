@@ -26,24 +26,23 @@ interface IProps {
     lessonId: number
 }
 
+const emits = defineEmits(['close']);
 const {lessonId} = defineProps<IProps>()
 const CLOSE_REASONS = [
     {label: 'Успешное завершение', value:'completed_successfully'},
-    {label: 'Студент не пришёл', value: 'student_no_show'},
-    {label: 'Ментор не пришёл', value: 'mentor_no_show'},
-    {label: 'Отмена ментором (неуважительная)', value: 'mentor_no_show'},
-    {label: 'Отмена студентом (неуважительная)', value: 'student_no_show'},
-    {label: 'Отмена ментором (уважительная)', value: 'scheduled_reschedule'},
-    {label: 'Отмена студентом (уважительная)', value: 'scheduled_reschedule'},
-    {label: 'Перенос', value: 'scheduled_reschedule'}
+    {label: 'Отмена ментором (неуважительная)', value: 'disrespectful_mentor'},
+    {label: 'Отмена студентом (неуважительная)', value: 'disrespectful_student'},
+    {label: 'Отмена ментором (уважительная)', value: 'respectful_mentor'},
+    {label: 'Отмена студентом (уважительная)', value: 'respectful_student'},
 ]
-
+ 
 const lessonSlotStore = useLessonSlotStore()
 const reason = ref('')
 
 async function onClick() {
     try {
         await lessonSlotStore.updateLessonSlot(lessonId, {reason:reason.value })
+        emits('close')
         notifySuccess('Занятие успешно закрыто')
     } catch {
 

@@ -1,15 +1,16 @@
 <template>
-    <div>
-        <div>
-            <h1>Оплаты студентов</h1>
-        </div>
+    <div class="page">
+        <h1>Оплаты студентов</h1>
     
-        <el-pagination layout="prev, pager, next" :total="150" />
+        <student-payments/>
+ 
     </div>
 </template>
 
 
 <script setup lang="ts">
+import StudentPayments from '@/widgets/payments/StudentPayments.vue';
+
  
  
 </script>

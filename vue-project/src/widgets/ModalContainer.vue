@@ -5,9 +5,9 @@
 
             <div class="window">
                 <div class="top">
-                    <span>
+                    <h3>
                         {{ title }}
-                    </span>
+                    </h3>
 
                     <el-button @click="close">X</el-button>
                 </div>
@@ -26,27 +26,27 @@
         </div>
     </Teleport>
   </template>
-  
+
   <script setup lang="ts">
   import { useModalStore } from '@/features/modal/store';
 import { computed } from 'vue';
- 
+
   const { state, closeModal } = useModalStore()
-  
+
   const stack = state.stack
 
   const title = computed(() => stack[stack.length - 1]?.props?.title || 'Подтвердите действие');
 
   const close = () => closeModal()
   </script>
-  
+
   <style scoped>
 .actions {
   display: flex;
   justify-content: end;
 }
 .modal {
-  position: fixed; 
+  position: fixed;
   top: 0;
   left: 0;
   display: grid;
@@ -56,7 +56,7 @@ import { computed } from 'vue';
   width: 100%;
   height: 100%;
   z-index: 10;
-}  
+}
 
 .modal-overlay {
   position: absolute;
@@ -85,4 +85,3 @@ import { computed } from 'vue';
   background-color: #fff;
 }
   </style>
-  

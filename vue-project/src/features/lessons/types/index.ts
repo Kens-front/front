@@ -16,7 +16,7 @@ export enum LESSON_PAYOUTS {
 }
 
 export enum LESSON_TYPES {
-    MULTIPLE = 'multiple',
+    MULTIPLE = 'group',
     BASE = 'base',
     PREMIUM = 'premium',
     TRIAL = 'trial',

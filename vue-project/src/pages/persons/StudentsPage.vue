@@ -12,7 +12,7 @@
             </div>
         </CreateUserForm>
         
-        <GetAllUsers :role="RoleList.STUDENT" :columns="STUDENTS_TABLE_COLUMNS">
+        <GetAllUsers :role="RoleList.STUDENT" :columns="STUDENTS_TABLE_COLUMNS" :only-group="mentorId ? 1: 0">
             <template #create-lesson="{student}">
                 <OpenCreateLessonModal  
                     v-if="(setVisibleElement([RoleList.MENTOR]) && mentorId) && (student?.availableLessons) "

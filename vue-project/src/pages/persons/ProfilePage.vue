@@ -1,14 +1,12 @@
 <template>
     <div class="page">
-        <el-scrollbar>
-            <UpdateUserForm>
-                <UpdateProfile 
-                    :role="role" 
-                    :id="authStore.userData?.user?.id || 0"
-                    :learn-directions="directions"
-                />
-            </UpdateUserForm>
-        </el-scrollbar>
+        <UpdateUserForm>
+            <UpdateProfile 
+                :role="role" 
+                :id="authStore.userData?.user?.id || 0"
+                :learn-directions="directions"
+            />
+        </UpdateUserForm>
     </div>
 </template>
 
@@ -60,10 +58,12 @@ const directions = computed(() => {
  
     return learnDirection.options.filter(option => directionData?.includes(option.value)) || false;
 })
+
+ 
 onMounted(async () => {
     try {
  
-        Promise.allSettled([userStore.getProfile(), learnDirection.getAll()])
+       await Promise.allSettled([userStore.getProfile(), learnDirection.getAll()])
     } catch {
 
     }

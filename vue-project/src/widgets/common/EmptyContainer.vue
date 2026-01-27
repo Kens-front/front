@@ -1,7 +1,7 @@
 <template>
     <div>
         <slot v-if="isContent"/>
-        <el-empty v-else descriptions="Данные отсутствуют" :image-size="350"/>
+        <el-empty v-else descriptions="Данные отсутствуют" :image-size="300"/>
     </div>
 </template>
 

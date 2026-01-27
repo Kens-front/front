@@ -45,6 +45,10 @@ export const useSocketStore = defineStore('socket', {
           const id = authStore.userData.user?.id || 0
           messageStore.addMessage(id, payload)
       });
+
+      this.socket.on('messages_read', (data) => {
+        console.log('message_read', data)
+      });
     },
 
     sendMessage(text: string) {

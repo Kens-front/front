@@ -3,6 +3,7 @@ import type { IUser, TUserFull } from "@/features/users/types"
 
 export enum EHomeworkStatus {
     PENDING = 'pending',
+    CHECKING = 'checking',
     COMPLETED = 'completed',
 }
 
