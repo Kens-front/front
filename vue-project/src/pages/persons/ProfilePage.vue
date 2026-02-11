@@ -50,7 +50,7 @@ const directions = computed(() => {
     }
 
     //@ts-ignore
-    const directionData = userStore.updateUser.profile[titleDirection];
+    const directionData = userStore.updateUser?.profile?.[titleDirection];
 
     if (directionData && typeof directionData === 'number') {
         return [learnDirection.options.find(option => option.value === directionData)];

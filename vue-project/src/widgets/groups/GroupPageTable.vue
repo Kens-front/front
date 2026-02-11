@@ -8,10 +8,16 @@
                 <el-table-column prop="id" label="ID" width="80" />
                 <el-table-column prop="name" label="Название" width="150" />
                 <el-table-column prop="description" label="Описание" width="200"/>
-                <el-table-column prop="mentorName" label="Ментор" width="150"/>
-                <el-table-column prop="studentNames" label="Студенты" width="350"/>
-
-                <el-table-column fixed="right" label="Действия">
+                <el-table-column prop="mentorName" label="Ментор"  />
+                <el-table-column prop="firstStudent" label="1-ый студент"  />
+                <el-table-column prop="lastStudent" label="2-ой студент"  />
+                
+                <el-table-column 
+                    v-if="(setVisibleElement([RoleList.MENTOR]) && mentorId)"
+                    fixed="right" 
+                    label="Действия" 
+                    align="right"   
+                >
                 <template #default="{$index}">
                     <div class="actions">
                         <OpenCreateLessonModal  

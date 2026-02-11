@@ -8,6 +8,7 @@
           @on-created="onCreateSlot"
           @on-ready="init"
           @on-view-change="slotStore.getSlots(authStore.userData.user?.id ?? 0, period)"
+          @event-hold="onChange"
         />
     </div>
 </template>
@@ -71,6 +72,8 @@ async function onCreateSlot(slot: ILessonSlotEvent) {
       notifyError(e.message)
   }
 }
+
+ 
 onMounted(async () => {
   try {
     await nextTick();

@@ -1,7 +1,7 @@
 <template>
     <section>
         <el-table 
-            :data="mentorPayoutStore.mentorPayouts" 
+            :data="mentorPayoutStore.mentorPayouts[0]" 
             style="width: 100%"
             data-testid="learn-direction-table"
         >
@@ -20,7 +20,7 @@
                 label="Действия"
             >
                 <template #default="props">
-                    <div class="actions">
+                    <div v-if="props.row.status === 'pending'" class="actions">
                         <el-popconfirm
                             title="Подтвердить оплату?"
                             placement="top-start"
@@ -53,7 +53,7 @@ const mentorPayoutStore = useMentorPayoutStore()
 async function confirmPayout(id: number) {
     try {
         const {data} = await mentorPayoutApi.update(id, {status: 'paid'})
-        const payout = mentorPayoutStore.mentorPayouts.find(payout => payout.id === data.id)
+        const payout = mentorPayoutStore.mentorPayouts[0].find(payout => payout.id === data.id)
 
         if (payout) {
             payout.status = 'paid'

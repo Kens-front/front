@@ -1,5 +1,6 @@
 // src/stores/socket.ts
 import { useAuthStore } from '@/features/auth/store';
+import { useChatStore } from '@/features/chats/api/store';
 import { useMessageStore } from '@/features/messages/store';
 import type { IMessage } from '@/features/messages/types';
 import { defineStore } from 'pinia';
@@ -47,7 +48,7 @@ export const useSocketStore = defineStore('socket', {
       });
 
       this.socket.on('messages_read', (data) => {
-        console.log('message_read', data)
+        this.readMessage(data)
       });
     },
 
@@ -57,6 +58,26 @@ export const useSocketStore = defineStore('socket', {
       this.socket.emit('message', {
         text,
       });
+    },
+
+    readMessage(data: any) {
+      const messageStore = useMessageStore();
+      const chatStore = useChatStore();
+
+      messageStore.messages = messageStore.messages.map(message => {
+        if (!message.readAt && message. id <= data.lastMessageId) {
+          return {...message, readAt: data.readAt, status: 'read'}
+        }
+
+        return message
+      }) 
+
+      const foundChat = chatStore.chats.find(chat => chat.id === data.chatId);
+
+      if (foundChat) {
+        foundChat.countUnread = '0';
+      }
+      console.log(data);
     },
 
     disconnect() {

@@ -1,5 +1,6 @@
 import type { ILessonSlotEvent } from "@/features/mentor-availability/types";
 import type { IMessage } from "@/features/messages/types";
+import { notifyError, notifySuccess } from "../config/notifications";
 
 export function parseToDto(slot: ILessonSlotEvent) {
   return {
@@ -78,4 +79,12 @@ export function tagsFromBackend(value?: string | null): string[] {
 
 export function tagsToBackend(tags: string[]): string {
   return tags.join(', ')
+}
+
+export function saveClipboard(text: string | undefined) {
+  if (!text) {
+    return;
+  }
+
+  navigator.clipboard.writeText(text).then(() => notifySuccess('Ссылка скопирована')).catch(() => notifyError('Произошла ошибка'))
 }

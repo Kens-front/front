@@ -1,8 +1,6 @@
 <template>
-    <div>
-        <div>
-            <h1>Занятия</h1>
-        </div>
+    <div class="page">
+        <h1>Занятия</h1>
 
         <UpdateLesson :role="role" :lesson-id="Number(id)" :form-fields="fields"/>
     </div>

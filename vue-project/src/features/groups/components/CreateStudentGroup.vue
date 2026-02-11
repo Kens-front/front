@@ -46,6 +46,7 @@ import { RoleList, type TUserFull } from "@/features/users/types";
 import { userApi } from "@/features/users/api";
 import { useGroupStore } from "../store";
 import type { ICreateGroupDto } from "../types";
+import { LESSON_TYPES } from "@/features/lessons/types";
 
 const emits = defineEmits(['close'])
 
@@ -53,7 +54,7 @@ const groupStore = useGroupStore()
 const users = ref<TUserFull[]>([])
 
 const mentors = computed(() => users.value.filter(user => user.role === RoleList.MENTOR));
-const students = computed(() => users.value.filter(user => user.role === RoleList.STUDENT));
+const students = computed(() => users.value.filter(user => user.role === RoleList.STUDENT && user.student_profile?.lessonFormat === LESSON_TYPES.MULTIPLE));
 
 const groupData = reactive<ICreateGroupDto>({
 	name: '',
@@ -64,7 +65,7 @@ const groupData = reactive<ICreateGroupDto>({
 
 async function getUsers() {
 	try {
-		const {data} = await userApi.getAll({})
+		const {data} = await userApi.getAll({onlyGroup: 1})
 		users.value = data
 	} catch {
 

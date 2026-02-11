@@ -10,6 +10,7 @@
             @event-click="emits('onClick', $event)"
             @view-change="emits('onViewChange', $event)"
             @ready="emits('onReady', $event)"
+            @event-resize-end="emits('onEventHold', $event)"
         >
             <template #title>
                 <span>{{ title }}</span>
@@ -31,7 +32,7 @@ interface IProps {
 }
 const {editable = true, events} = defineProps<IProps>();
 
-const emits = defineEmits(['onClick', 'onDelete', 'onCreated', 'onDrag', 'onReady', 'onViewChange'])
+const emits = defineEmits(['onClick', 'onDelete', 'onCreated', 'onDrag', 'onReady', 'onViewChange', 'onEventHold'])
  
 </script>
 <style lang="scss">

@@ -28,8 +28,9 @@ function onReady(event: any) {
 }
 
 function openLessonPage(event: any) {
- 
+  requestAnimationFrame(() => {
     router.push(`/lessons/${event.lessonId}`)
+  })
 }
 
 watchEffect(async () => {
@@ -40,7 +41,21 @@ watchEffect(async () => {
             return;
         }
 
-        await lessonStore.getAll({start_date: start.toISOString().slice(0, 10), end_date: end.toISOString().slice(0, 10), status: ''})
+        lessonStore.getAll({start_date: start.toISOString().slice(0, 10), end_date: end.toISOString().slice(0, 10), status: ''})
+    } catch {
+
+    }
+})
+
+onMounted(() => {
+    try {
+        const start = query.extendedStart
+        const end = query.extendedEnd
+        if(!start || !end) {
+            return;
+        }
+
+        lessonStore.getAll({start_date: start.toISOString().slice(0, 10), end_date: end.toISOString().slice(0, 10), status: ''})
     } catch {
 
     }

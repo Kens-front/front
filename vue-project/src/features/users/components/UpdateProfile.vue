@@ -369,7 +369,8 @@ watch(userStore.updateUser, async () => {
     object-fit: cover;
 
     &-wrapper {
-        display: flex;
+        display: grid;
+        grid-template-rows: 100%;
         height: 100%;
     }
 }

@@ -6,7 +6,7 @@ import { mentorPayoutApi } from "../api";
 
 
 export const useMentorPayoutStore = defineStore('mentor-payout', () => {
-    const mentorPayouts = ref<IMentorPayout []>([])
+    const mentorPayouts = ref<[IMentorPayout [], number]>([[], 0])
     const mentorPayoutFilter = reactive({
         mentorId: null,
         start_date: null,
@@ -19,9 +19,16 @@ export const useMentorPayoutStore = defineStore('mentor-payout', () => {
         mentorPayouts.value = data
     }
 
+    async function paidSome(dto: {start_date: string, end_date: string, mentorId: number, status: 'paid'}) {
+        await mentorPayoutApi.paidSome(dto)
+        mentorPayouts.value[0] = mentorPayouts.value[0].map(payout => ({...payout, status}))
+        
+    }
+
     return {
         mentorPayouts,
         mentorPayoutFilter,
-        onChange
+        onChange,
+        paidSome
     }
 })

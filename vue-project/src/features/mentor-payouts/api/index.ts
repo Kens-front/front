@@ -5,8 +5,9 @@ import { axiosInstance } from "@/shared/config/axios";
 
 
 interface IMentorPayoutApi {
-    get: (filter: any) => Promise<AxiosResponse<IMentorPayout []>>
+    get: (filter: any) => Promise<AxiosResponse<[IMentorPayout [], number]>>
     update: (payoutId: number, dto: Partial<IMentorPayout>) => Promise<AxiosResponse<IMentorPayout>>
+    paidSome: (dto: {start_date: string, end_date: string, mentorId: number}) => Promise<IMentorPayout []>
 }
 
 export const mentorPayoutApi: IMentorPayoutApi = {
@@ -15,5 +16,9 @@ export const mentorPayoutApi: IMentorPayoutApi = {
     },
     update(payoutId, dto) {
         return axiosInstance.patch(`/mentor-payout/${payoutId}`, dto)
+    },
+
+    paidSome(dto) {
+        return axiosInstance.patch('/mentor-payout', dto)
     },
 }

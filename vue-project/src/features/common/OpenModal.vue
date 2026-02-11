@@ -5,7 +5,7 @@
 </template>
 
 <script setup lang="ts">
-import { Component, defineProps, markRaw } from "vue";
+import { type Component, markRaw } from "vue";
 import { useModal } from "@/features/modal/useModal";
 
 interface IProps {

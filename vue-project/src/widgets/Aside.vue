@@ -21,7 +21,9 @@
                 </RouterLink>
 
                 <RouterLink v-else active-class="active" :to="value.href">
-                  <el-badge :value="chatStore.unreadMessagesCount" class="item">
+                  <el-icon><ChatLineRound /></el-icon>
+
+                  <el-badge :is-dot ="chatStore.unreadMessagesCount" class="item">
                     <RouterLink active-class="active" class="badge" :to="value.href">{{ value.label }}</RouterLink>
                   </el-badge>
                 </RouterLink>
@@ -44,7 +46,7 @@ import { generateImageUrl } from '@/shared/helpers';
 import { UserFilled } from '@element-plus/icons-vue';
 import { computed, ref } from 'vue';
 import { useRouter } from 'vue-router';
- 
+import { ChatLineRound } from '@element-plus/icons-vue';
 const router = useRouter();
 const authStore = useAuthStore()
 const chatStore = useChatStore()

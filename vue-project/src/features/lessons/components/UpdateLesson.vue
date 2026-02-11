@@ -7,14 +7,13 @@
         <div class="inputs">
             <el-form-item v-if="hasVisibleField('lesson-link')" label="Ссылка на занятие">
                 <el-input 
-                    v-if="setVisibleElement([RoleList.ADMIN, RoleList.MENTOR])"
                     v-model="lessonStore.updateLesson.lessonLink"
+                    :readonly="!setVisibleElement([RoleList.ADMIN, RoleList.MENTOR])"
                     placeholder="https://"
                     label="link"
                     data-cy="lesson-link"
+                    @click="handleClickLink(lessonStore.updateLesson.lessonLink)"
                 />
-
-                <span v-else>{{ lessonStore.updateLesson.lessonLink }}</span>
             </el-form-item>
 
             <el-form-item v-if="hasVisibleField('duration')" label="Длительность">
@@ -31,6 +30,8 @@
                     v-model="lessonStore.updateLesson.recordLink"
                     placeholder="Ссылка на запись"
                     data-cy="record-link"
+                    :readonly="!setVisibleElement([RoleList.ADMIN, RoleList.MENTOR])"
+                    @click="handleClickLink(lessonStore.updateLesson.recordLink)"
                 />
             </el-form-item>
 
@@ -113,6 +114,7 @@ import { RoleList } from '@/features/users/types';
  
 import { useSetVisibleElement } from '@/features/common/composables/set-visible-element';
 import OpenCloseLessonSlotModal from '@/features/lesson-slots/components/OpenCloseLessonSlotModal.vue';
+import { saveClipboard } from '@/shared/helpers';
 
 interface IProps {
     role: RoleList
@@ -131,6 +133,14 @@ const {setVisibleElement} = useSetVisibleElement()
 const lessonStore = useLessonStore()
  
 const dateTime = computed(() => `${lessonStore.updateLesson.date} ${lessonStore.updateLesson.start_time}`)
+
+function handleClickLink(text: string | undefined) {
+    if (role !== RoleList.STUDENT) {
+        return;
+    }
+    
+    saveClipboard(text)
+}
 
 function hasVisibleField(field:string) {
     if (!formFields.length) {
